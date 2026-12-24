@@ -52,17 +52,20 @@ In the order a visitor sees it.
 | Hero: title line | "Vice President – Technology at GSTN" | `hm-eyebrow` | 220 |
 | Hero: positioning line (Title Case) | "Leading Technology Organisations That Build and Evolve..." | `hm-positioning` | 224 |
 | Hero: intro lines (experience, GSTN role, API ecosystem line) | "25 years of experience across government and industry..." | `hm-lead` | 225–229 |
-| Hero: buttons | Selected work / Read the essays / Full resume | `hm-cta` | 230 |
+| Hero: buttons | Selected work / Recognition / Read the essays / Full resume | `hm-cta` | 246 |
 | Four proof numbers | 5 lakh concurrency, 250+ integrations, 167 team members, $6.5M+ ACV, with captions | `class="hm-metric"` | 243–246 |
 | Note under the numbers | "Concurrency and integration figures relate to the GST System..." | `hm-note` | 248 |
 | Areas of Leadership | Four tiles: Technology Strategy & Architecture, Organisations & Delivery, Ecosystems & Interoperability, Business Process Engineering | `<h2>Areas of Leadership</h2>` | 252–287 |
 | Selected Programmes | Four cards: GST System, e-Invoicing and GST API Ecosystem, Passport Seva, Telecom O/BSS (each has an outcome line; GST System carries the scale figures, e-Invoicing the 1.2 crore, 99.9% and 30 ms figures) | `<h2>Selected Programmes` | 288–324 |
 | Recent Essays | Two article cards (title, date, summary) | `<h2>Recent Essays</h2>` | 325–349 |
 | Areas of Interest (menu: Interests; opportunities Harsh wants to take up) | Three interest tiles on the left; keynote card (thumbnail, title, YouTube and LinkedIn buttons) on the right | `<h2>Areas of Interest`, `hm-feature` | 350–385 |
-| Education & Certifications | Degrees, then four certification links | `<h2>Education &amp; Certifications` | 386–406 |
-| Let's Connect | Heading, LinkedIn and Download CV buttons | `<h2>Let's Connect` | 407–416 |
+| Recognition | Awards and citations, newest first | `id="recognition"` | 403 |
+| Education & Certifications | Degrees, then four certification links | `id="credentials"` | — |
+| Let's Connect | Heading, LinkedIn and Download CV buttons | `id="connect"` | — |
 
 **Keynote card links:** search for `youtu.be/COU5Mw4KwME` (YouTube) and `lnkd.in/p/gJVEFADy` (LinkedIn post). The thumbnail is `assets/img/keynote-transforming-risk-trusted-data.jpg`.
+
+**Recognition:** Add an `<li>` to `#recognition` in reverse date order. Use a machine-readable `<time datetime="...">`, a title, issuer, and a summary of up to 25 words. Put the longer, public citation in `data-full-text` on the `<li>`. Place the lazy-loaded 320 × 260 JPEG thumbnail and the full-size WebP in `assets/img/recognition/`, and point both certificate links to the WebP. Use the document placeholder and **Read citation** action when there is no scan; those entries are not part of the image viewer.
 
 ---
 

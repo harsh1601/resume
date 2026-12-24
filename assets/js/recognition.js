@@ -1,11 +1,68 @@
 (() => {
-  const dialog = document.querySelector('#recognition-viewer');
-  const thumbs = Array.from(document.querySelectorAll('.hm-recognition-thumb[data-full-src]'));
-  if (!dialog?.showModal || !thumbs.length) return;
+  const scroller = document.querySelector('.hm-recognition-scroll');
+  if (!scroller) return;
 
+  const rows = Array.from(scroller.querySelectorAll('li'));
+  const phone = matchMedia('(max-width: 767px)');
+  const dots = document.querySelector('.hm-recognition-dots');
+  const indicators = rows.map(() => dots.appendChild(document.createElement('span')));
+
+  const offsetFromCentre = row => {
+    const card = row.getBoundingClientRect();
+    const viewport = scroller.getBoundingClientRect();
+    return (card.left + card.right - viewport.left - viewport.right) / 2;
+  };
+  const currentCard = () => rows.reduce((nearest, row, index) =>
+    Math.abs(offsetFromCentre(row)) < Math.abs(offsetFromCentre(rows[nearest])) ? index : nearest, 0);
+  const updateDots = () => {
+    if (!phone.matches) return;
+    const index = currentCard();
+    indicators.forEach((dot, at) => dot.classList.toggle('is-current', at === index));
+  };
+  const syncCarousel = () => {
+    if (phone.matches) {
+      scroller.tabIndex = 0;
+      scroller.setAttribute('role', 'region');
+      scroller.setAttribute('aria-label', 'Recognition, swipe or scroll horizontally');
+    } else {
+      scroller.removeAttribute('tabindex');
+      scroller.removeAttribute('role');
+      scroller.removeAttribute('aria-label');
+    }
+    updateDots();
+  };
+  scroller.addEventListener('scroll', updateDots, { passive: true });
+  scroller.addEventListener('keydown', event => {
+    if (event.target !== scroller || !phone.matches) return;
+    const index = currentCard();
+    const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: rows.length - 1 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    const at = Math.max(0, Math.min(rows.length - 1, targets[event.key]));
+    scroller.scrollBy({ left: offsetFromCentre(rows[at]), behavior: 'instant' });
+  });
+  phone.addEventListener('change', syncCarousel);
+  syncCarousel();
+
+  const dialog = document.querySelector('#recognition-viewer');
+  if (!dialog?.showModal) return;
+
+  const certificates = rows.flatMap(row => {
+    const thumbLink = row.querySelector('.hm-recognition-open');
+    if (!thumbLink) return [];
+    const textLink = row.querySelector('[data-certificate-link]');
+    const citation = document.createElement('button');
+    citation.type = 'button';
+    citation.className = 'hm-recognition-action';
+    citation.textContent = 'Read citation';
+    citation.hidden = true;
+    textLink.after(citation);
+    return [{ row, thumbLink, textLink, citation }];
+  });
   const desktop = matchMedia('(min-width: 768px) and (any-pointer: fine)');
   const title = dialog.querySelector('#certificate-title');
   const description = dialog.querySelector('#certificate-description');
+  const issuer = dialog.querySelector('.hm-certificate-issuer');
   const frame = dialog.querySelector('.hm-certificate-image');
   const image = frame.querySelector('img');
   const error = frame.querySelector('.hm-certificate-error');
@@ -34,54 +91,70 @@
   }
 
   function show(at) {
-    if (at < 0 || at >= thumbs.length) return;
+    if (at < 0 || at >= certificates.length) return;
     index = at;
-    const thumb = thumbs[index];
-    const row = thumb.closest('li');
-    title.textContent = row.querySelector('h3').textContent;
-    description.textContent = row.querySelector('p:not(.hm-recognition-issuer)').textContent;
+    const { row, thumbLink } = certificates[index];
+    renderCitation(row, false);
     image.alt = title.textContent;
     image.hidden = false;
     error.hidden = true;
     setZoom(false);
     zoom.disabled = true;
-    image.src = thumb.dataset.fullSrc;
+    image.src = thumbLink.href;
     if (image.complete && image.naturalWidth) zoom.disabled = false;
-    count.textContent = `${index + 1} of ${thumbs.length}`;
+    count.textContent = `${index + 1} of ${certificates.length}`;
     previous.setAttribute('aria-disabled', index === 0);
-    next.setAttribute('aria-disabled', index === thumbs.length - 1);
+    next.setAttribute('aria-disabled', index === certificates.length - 1);
   }
 
-  const openers = thumbs.map((thumb, at) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'hm-recognition-open';
-    button.title = 'View certificate';
-    button.setAttribute('aria-label', `View certificate: ${thumb.closest('li').querySelector('h3').textContent}`);
+  function renderCitation(row, textOnly) {
+    title.textContent = row.querySelector('h3').textContent;
+    issuer.textContent = row.querySelector('.hm-recognition-issuer').textContent;
+    description.textContent = row.dataset.fullText || row.querySelector('.hm-recognition-summary').textContent;
+    dialog.classList.toggle('is-citation', textOnly);
+  }
+
+  function bindCitation(button, row) {
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', dialog.id);
-    const icon = document.createElement('i');
-    icon.className = 'bi bi-zoom-in';
-    icon.setAttribute('aria-hidden', 'true');
-    button.append(icon);
     button.addEventListener('click', () => {
       opener = button;
-      show(at);
+      index = -1;
+      renderCitation(row, true);
       dialog.showModal();
     });
-    return button;
+  }
+
+  certificates.forEach(({ row, thumbLink, textLink, citation }, at) => {
+    bindCitation(citation, row);
+    [thumbLink, textLink].forEach(link => {
+      link.addEventListener('click', event => {
+        if (!desktop.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        show(at);
+        dialog.showModal();
+      });
+    });
+  });
+  scroller.querySelectorAll('[data-citation-action]').forEach(button => {
+    bindCitation(button, button.closest('li'));
+    button.hidden = false;
   });
 
   function syncOpeners() {
-    if (!desktop.matches && dialog.open) dialog.close();
-    thumbs.forEach((thumb, at) => {
-      const button = openers[at];
-      if (desktop.matches && !button.isConnected) {
-        thumb.before(button);
-        button.prepend(thumb);
-      } else if (!desktop.matches && button.isConnected) {
-        button.replaceWith(thumb);
-      }
+    if (!desktop.matches && dialog.open && index !== -1) dialog.close();
+    certificates.forEach(({ thumbLink, textLink, citation }) => {
+      citation.hidden = desktop.matches;
+      [thumbLink, textLink].forEach(link => {
+        if (desktop.matches) {
+          link.setAttribute('aria-haspopup', 'dialog');
+          link.setAttribute('aria-controls', dialog.id);
+        } else {
+          link.removeAttribute('aria-haspopup');
+          link.removeAttribute('aria-controls');
+        }
+      });
     });
   }
 
@@ -105,7 +178,7 @@
     swipe = undefined;
   });
   dialog.addEventListener('keydown', event => {
-    if (zoomed && frame.contains(event.target)) return;
+    if (index === -1 || (zoomed && frame.contains(event.target))) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     show(index + (event.key === 'ArrowRight' ? 1 : -1));
