@@ -60,7 +60,7 @@
 
   <!-- Main CSS -->
   <link href="assets/css/style.css?v=20261125" rel="stylesheet">
-  <link href="assets/css/home.css?v=13" rel="stylesheet">
+  <link href="assets/css/home.css?v=14" rel="stylesheet">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -407,8 +407,10 @@
         </div>
         <ol class="hm-recognition" role="list">
           <li>
-            <div class="hm-recognition-date"><time datetime="2026-10-15">15 October 2026</time></div>
-            <img class="hm-recognition-thumb" src="assets/img/recognition/gst-digital-signature.jpg" width="320" height="210" alt="" loading="lazy" decoding="async">
+            <div class="hm-recognition-meta">
+              <div class="hm-recognition-date"><time datetime="2026-10-15">15 October 2026</time></div>
+              <img class="hm-recognition-thumb" src="assets/img/recognition/gst-digital-signature.jpg?v=2" data-full-src="assets/img/recognition/gst-digital-signature.webp" width="320" height="260" alt="" loading="lazy" decoding="async">
+            </div>
             <div>
               <h3>Letter of Appreciation: GST Digital Signature Authentication</h3>
               <p class="hm-recognition-issuer">Additional Solicitor General of India</p>
@@ -416,8 +418,10 @@
             </div>
           </li>
           <li>
-            <div class="hm-recognition-date"><time datetime="2026-07">July</time>&ndash;<time datetime="2026-09">September 2026</time></div>
-            <img class="hm-recognition-thumb" src="assets/img/recognition/e-invoice-team.jpg" width="320" height="210" alt="" loading="lazy" decoding="async">
+            <div class="hm-recognition-meta">
+              <div class="hm-recognition-date"><time datetime="2026-07">July</time>&ndash;<time datetime="2026-09">September 2026</time></div>
+              <img class="hm-recognition-thumb" src="assets/img/recognition/e-invoice-team.jpg?v=2" data-full-src="assets/img/recognition/e-invoice-team.webp" width="320" height="260" alt="" loading="lazy" decoding="async">
+            </div>
             <div>
               <h3>Best Team: E-Invoice Team</h3>
               <p class="hm-recognition-issuer">Goods and Services Tax Network (GSTN)</p>
@@ -425,8 +429,10 @@
             </div>
           </li>
           <li>
-            <div class="hm-recognition-date"><time datetime="2026-01">January</time>&ndash;<time datetime="2026-03">March 2026</time></div>
-            <img class="hm-recognition-thumb" src="assets/img/recognition/gstat-team.jpg" width="320" height="210" alt="" loading="lazy" decoding="async">
+            <div class="hm-recognition-meta">
+              <div class="hm-recognition-date"><time datetime="2026-01">January</time>&ndash;<time datetime="2026-03">March 2026</time></div>
+              <img class="hm-recognition-thumb" src="assets/img/recognition/gstat-team.jpg?v=2" data-full-src="assets/img/recognition/gstat-team.webp" width="320" height="260" alt="" loading="lazy" decoding="async">
+            </div>
             <div>
               <h3>Best Team: GSTAT Application &amp; Support</h3>
               <p class="hm-recognition-issuer">Goods and Services Tax Network (GSTN)</p>
@@ -434,8 +440,10 @@
             </div>
           </li>
           <li>
-            <div class="hm-recognition-date"><time datetime="2024-07">July 2024</time></div>
-            <img class="hm-recognition-thumb" src="assets/img/recognition/cbic-migration.jpg" width="320" height="210" alt="" loading="lazy" decoding="async">
+            <div class="hm-recognition-meta">
+              <div class="hm-recognition-date"><time datetime="2024-07">July 2024</time></div>
+              <img class="hm-recognition-thumb" src="assets/img/recognition/cbic-migration.jpg?v=2" data-full-src="assets/img/recognition/cbic-migration.webp" width="320" height="260" alt="" loading="lazy" decoding="async">
+            </div>
             <div>
               <h3>Certificate for Team Excellence: CBIC Migration</h3>
               <p class="hm-recognition-issuer">Goods and Services Tax Network (GSTN)</p>
@@ -443,8 +451,10 @@
             </div>
           </li>
           <li>
-            <div class="hm-recognition-date"><time datetime="2023-11">November 2023</time></div>
-            <img class="hm-recognition-thumb" src="assets/img/recognition/service-provider-extension.jpg" width="320" height="210" alt="" loading="lazy" decoding="async">
+            <div class="hm-recognition-meta">
+              <div class="hm-recognition-date"><time datetime="2023-11">November 2023</time></div>
+              <img class="hm-recognition-thumb" src="assets/img/recognition/service-provider-extension.jpg?v=2" data-full-src="assets/img/recognition/service-provider-extension.webp" width="320" height="260" alt="" loading="lazy" decoding="async">
+            </div>
             <div>
               <h3>Letter of Appreciation: Managed Service Provider Contract Extension</h3>
               <p class="hm-recognition-issuer">Goods and Services Tax Network (GSTN)</p>
@@ -489,10 +499,41 @@
 
   </main>
 
+  <dialog class="hm-certificate" id="recognition-viewer" aria-labelledby="certificate-title" aria-describedby="certificate-description">
+    <div class="hm-certificate-layout">
+      <header class="hm-certificate-header">
+        <h2 id="certificate-title"></h2>
+        <button type="button" class="hm-certificate-button" data-certificate-action="zoom" aria-label="Actual size" title="Actual size">
+          <i class="bi bi-zoom-in" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hm-certificate-button" data-certificate-action="close" aria-label="Close certificate viewer" title="Close" autofocus>
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="hm-certificate-stage">
+        <button type="button" class="hm-certificate-button" data-certificate-action="previous" aria-label="Previous certificate" title="Previous certificate">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="hm-certificate-image" tabindex="0" role="region" aria-label="Certificate image">
+          <img alt="">
+          <p class="hm-certificate-error" role="status" hidden>Could not load the certificate image.</p>
+        </div>
+        <button type="button" class="hm-certificate-button" data-certificate-action="next" aria-label="Next certificate" title="Next certificate">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <footer class="hm-certificate-footer">
+        <p id="certificate-description"></p>
+        <span class="hm-certificate-count" role="status"></span>
+      </footer>
+    </div>
+  </dialog>
+
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/recognition.js" defer></script>
 
 </body>
 

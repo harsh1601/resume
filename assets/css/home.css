@@ -101,12 +101,38 @@
 
 /* Recognition */
 .hm-recognition { max-width:960px; list-style:none; margin:0 auto; padding:0; }
-.hm-recognition li { display:grid; grid-template-columns:164px 120px minmax(0,1fr); gap:10px 20px; padding:18px 0; border-top:1px solid #dde1e4; }
+.hm-recognition li { display:grid; grid-template-columns:164px minmax(0,1fr); gap:20px; padding:18px 0; border-top:1px solid #dde1e4; }
 .hm-recognition li:last-child { border-bottom:1px solid #dde1e4; }
-.hm-recognition-thumb { display:block; width:100%; height:auto; border:1px solid #dde1e4; border-radius:4px; }
+.hm-recognition-thumb { display:block; width:100%; max-width:118px; height:auto; margin-top:6px; border:1px solid #dde1e4; border-radius:4px; }
+.hm-recognition-open { position:relative; display:block; width:100%; max-width:118px; margin-top:6px; padding:0; border:0; border-radius:4px; background:#fff; }
+.hm-recognition-open .hm-recognition-thumb { margin:0; }
+.hm-recognition-open i { position:absolute; right:4px; bottom:4px; display:grid; width:24px; height:24px; place-items:center; border-radius:4px; background:#191c1f; color:#fff; font-size:13px; }
+.hm-recognition-open:hover .hm-recognition-thumb { border-color:#835600; }
 .hm-recognition-date, .hm-recognition .hm-recognition-issuer { color:#596672; font-size:14px; font-weight:600; }
 .hm-recognition h3 { color:#191c1f; font-size:19px; font-weight:700; margin:0 0 4px; }
 .hm-recognition p { margin:4px 0 0; color:#444; font-size:15px; line-height:1.6; }
+
+.hm-home:has(.hm-certificate[open]) { overflow:hidden; }
+.hm-certificate { width:min(1040px, calc(100% - 32px)); height:min(900px, calc(100dvh - 32px)); max-width:none; max-height:none; margin:auto; padding:0; border:1px solid #dde1e4; border-radius:8px; background:#fff; color:#191c1f; }
+.hm-certificate::backdrop { background:rgba(25,28,31,.75); }
+.hm-certificate-layout { display:grid; grid-template-rows:auto minmax(0,1fr) auto; height:100%; }
+.hm-certificate-header, .hm-certificate-footer { display:flex; align-items:center; gap:8px; padding:8px 16px; }
+.hm-certificate-header { border-bottom:1px solid #dde1e4; }
+.hm-certificate-header h2 { flex:1; margin:0; font-size:20px; font-weight:700; }
+.hm-certificate-stage { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center; gap:8px; min-height:0; padding:8px; background:#f6f8f9; }
+.hm-certificate-image { position:relative; display:grid; place-items:center; height:100%; min-height:0; overflow:hidden; touch-action:pan-y; }
+.hm-certificate-image img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+.hm-certificate-image img[hidden] { display:none; }
+.hm-certificate-image.is-zoomed { display:block; overflow:auto; touch-action:auto; }
+.hm-certificate-image.is-zoomed img { width:auto; height:auto; max-width:none; }
+.hm-certificate-error { margin:0; padding:12px; }
+.hm-certificate-button { display:grid; flex:0 0 44px; width:44px; height:44px; place-items:center; padding:0; border:1px solid #dde1e4; border-radius:4px; background:#fff; color:#191c1f; font-size:18px; }
+.hm-certificate-button:hover:not([aria-disabled="true"]):not(:disabled) { border-color:#835600; background:#fff4da; }
+.hm-certificate-button[aria-disabled="true"], .hm-certificate-button:disabled { color:#6b7379; opacity:.6; cursor:default; }
+.hm-certificate-button:focus-visible, .hm-certificate-image:focus-visible, .hm-recognition-open:focus-visible { outline:2px solid #835600; outline-offset:-2px; }
+.hm-certificate-footer { justify-content:space-between; border-top:1px solid #dde1e4; }
+.hm-certificate-footer p { margin:0; font-size:15px; line-height:1.5; }
+.hm-certificate-count { flex:none; color:#596672; font-size:14px; }
 
 /* Credentials */
 .hm-creds { display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; margin:0 0 6px; }
@@ -198,9 +224,8 @@
   .hm-identity .hm-eyebrow { margin:0; letter-spacing:0; }
   .hm-positioning { font-size:21px; }
   .hm-section { padding:44px 0; }
-  .hm-recognition li { grid-template-columns:76px minmax(0,1fr); align-content:start; gap:5px 12px; }
-  .hm-recognition-date { grid-column:2; }
-  .hm-recognition-thumb { grid-column:1; grid-row:1 / span 2; }
+  .hm-recognition li { grid-template-columns:92px minmax(0,1fr); gap:12px; }
+  .hm-recognition-date { font-size:13px; }
   .rs-head h1 { font-size:30px; }
 }
 
