@@ -30,7 +30,9 @@ For `https://blog.agrharsh.com`, use an explicit `CNAME` DNS record for `blog` p
 </article>
 ```
 
-5. Add the article URL to `sitemap.xml`.
+5. Add the article URL and its last-modified date to `sitemap.xml`. Keep the noindex template out of the sitemap.
+6. Add an entry to `feed.xml` with the full title, canonical URL as the ID and link, original publication date, modification date and a plain-text summary. Update the feed's top-level `updated` date. The public feed is [Harsh Agarwal: Essays](https://agrharsh.com/feed.xml).
+7. Run `python3 .github/scripts/check_seo.py` to check page metadata, internal links, the feed and sitemap.
 
 Keep the blog index manually ordered newest-first. This keeps the site fully static and makes the article list visible to readers, search engines, and social previews without relying on JavaScript or a build step.
 

@@ -1,26 +1,27 @@
 name: SEO health check
 
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: "30 3 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate-site-signals:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Check live page metadata
-        run: |
-          set -euo pipefail
-          curl -fsSL https://agrharsh.com/ -o index.html
-          curl -fsSL https://agrharsh.com/resume/ | grep -q '<link rel="canonical" href="https://agrharsh.com/resume/">'
-          grep -q '<title>Harsh Agarwal | Vice President – Technology, GSTN</title>' index.html
-          grep -q '<link rel="canonical" href="https://agrharsh.com/">' index.html
-          grep -q '<script type="application/ld+json">' index.html
-          grep -q 'Digital Public Infrastructure' index.html
-
-      - name: Check crawl files
-        run: |
-          set -euo pipefail
-          curl -fsSL https://agrharsh.com/robots.txt | grep -q 'Sitemap: https://agrharsh.com/sitemap.xml'
-          curl -fsSL https://agrharsh.com/sitemap.xml | grep -q '<loc>https://agrharsh.com/</loc>'
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check pages, Atom feed, 404 and internal links
+        run: python3 .github/scripts/check_seo.py
+      - name: Check deployed pages and custom 404
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 .github/scripts/check_seo.py --live

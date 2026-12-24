@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-IN">
+  <id>https://agrharsh.com/feed.xml</id>
+  <title>Harsh Agarwal: Essays</title>
+  <subtitle>Essays on Digital Public Infrastructure, interoperability and platform architecture.</subtitle>
+  <link rel="self" href="https://agrharsh.com/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://agrharsh.com/blog/"/>
+  <updated>2026-12-24T00:00:00+05:30</updated>
+  <author>
+    <name>Harsh Agarwal</name>
+    <uri>https://agrharsh.com/</uri>
+  </author>
+  <entry>
+    <id>https://agrharsh.com/blog/articles/from-information-interoperability-to-trusted-economic-ecosystem.html</id>
+    <title>From Information Interoperability to Trusted Economic Ecosystem</title>
+    <link rel="alternate" type="text/html" href="https://agrharsh.com/blog/articles/from-information-interoperability-to-trusted-economic-ecosystem.html"/>
+    <published>2026-10-31T00:00:00+05:30</published>
+    <updated>2026-12-24T00:00:00+05:30</updated>
+    <summary>From Sahamati's SamvAAd 2026: GST, e-invoices and Account Aggregator interoperability, and the evidence lenders need for invoice financing.</summary>
+  </entry>
+  <entry>
+    <id>https://agrharsh.com/blog/articles/designing-citizen-scale-platforms-for-continuous-evolution.html</id>
+    <title>Designing Citizen-Scale Platforms for Continuous Evolution</title>
+    <link rel="alternate" type="text/html" href="https://agrharsh.com/blog/articles/designing-citizen-scale-platforms-for-continuous-evolution.html"/>
+    <published>2026-08-24T00:00:00+05:30</published>
+    <updated>2026-12-24T00:00:00+05:30</updated>
+    <summary>What recurring peaks reveal about workload, architecture, capacity and long-term technological change in citizen-scale public platforms.</summary>
+  </entry>
+</feed>

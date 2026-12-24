@@ -78,7 +78,10 @@
   const description = dialog.querySelector('#certificate-description');
   const issuer = dialog.querySelector('.hm-certificate-issuer');
   const frame = dialog.querySelector('.hm-certificate-image');
-  const image = frame.querySelector('img');
+  const image = document.createElement('img');
+  image.alt = '';
+  image.hidden = true;
+  frame.prepend(image);
   const error = frame.querySelector('.hm-certificate-error');
   const count = dialog.querySelector('.hm-certificate-count');
   const action = name => dialog.querySelector(`[data-certificate-action="${name}"]`);
@@ -172,7 +175,11 @@
     });
   }
 
-  image.addEventListener('load', () => { zoom.disabled = false; });
+  image.addEventListener('load', () => {
+    image.width = image.naturalWidth;
+    image.height = image.naturalHeight;
+    zoom.disabled = false;
+  });
   image.addEventListener('error', () => {
     zoom.disabled = true;
     image.hidden = true;

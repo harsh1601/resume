@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 
 <head>
   <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -17,7 +17,6 @@
 
   <title>Resume | Harsh Agarwal, Vice President – Technology, GSTN</title>
   <meta name="description" content="Career record of Harsh Agarwal: 25 years leading architecture, delivery and teams across GSTN, Aricent, HCL and Tata Consultancy Services.">
-  <meta name="keywords" content="Harsh Agarwal, technology executive, CTO, CIO, digital public infrastructure architect, India DPI, GSTN, GST system, e-invoice, enterprise architecture, e-governance, fintech ecosystems, citizen scale platforms">
   <meta name="author" content="Harsh Agarwal">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="googlebot" content="index, follow, max-image-preview:large">
@@ -25,11 +24,12 @@
   <meta name="theme-color" content="#191c1f">
   <link rel="canonical" href="https://agrharsh.com/resume/">
   <link rel="sitemap" type="application/xml" href="https://agrharsh.com/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" title="Harsh Agarwal: Essays" href="/feed.xml">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Harsh Agarwal">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Resume | Harsh Agarwal, Vice President – Technology, GSTN">
-  <meta property="og:description" content="25 years leading architecture, delivery and teams for citizen-scale platforms, including the GST System. Essays and talks on DPI, interoperability and fintech ecosystems.">
+  <meta property="og:description" content="Career record of Harsh Agarwal: 25 years leading architecture, delivery and teams across GSTN, Aricent, HCL and Tata Consultancy Services.">
   <meta property="og:url" content="https://agrharsh.com/resume/">
   <meta property="og:image" content="https://agrharsh.com/assets/img/og-home.png">
   <meta property="og:image:secure_url" content="https://agrharsh.com/assets/img/og-home.png">
@@ -64,11 +64,27 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "url": "https://agrharsh.com/resume/",
-      "name": "Resume | Harsh Agarwal, Vice President – Technology, GSTN",
-      "mainEntity": { "@id": "https://agrharsh.com/#person" },
-      "isPartOf": { "@id": "https://agrharsh.com/#website" }
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": "https://agrharsh.com/resume/#profile",
+          "url": "https://agrharsh.com/resume/",
+          "name": "Resume | Harsh Agarwal, Vice President – Technology, GSTN",
+          "dateModified": "2026-12-24",
+          "inLanguage": "en-IN",
+          "mainEntity": { "@id": "https://agrharsh.com/#person" },
+          "isPartOf": { "@id": "https://agrharsh.com/#website" },
+          "breadcrumb": { "@id": "https://agrharsh.com/resume/#breadcrumb" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://agrharsh.com/resume/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://agrharsh.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Resume", "item": "https://agrharsh.com/resume/" }
+          ]
+        }
+      ]
     }
   </script>
 </head>
