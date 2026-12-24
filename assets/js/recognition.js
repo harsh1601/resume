@@ -3,44 +3,58 @@
   if (!scroller) return;
 
   const rows = Array.from(scroller.querySelectorAll('li'));
+  if (!rows.length) return;
   const phone = matchMedia('(max-width: 767px)');
   const dots = document.querySelector('.hm-recognition-dots');
   const indicators = rows.map(() => dots.appendChild(document.createElement('span')));
+  const pages = rows.filter((_, index) => index % 2 === 0);
+  const pagination = document.querySelector('.hm-recognition-pagination');
+  const previousPage = pagination.querySelector('[data-recognition-page="previous"]');
+  const nextPage = pagination.querySelector('[data-recognition-page="next"]');
+  const pageStatus = pagination.querySelector('[role="status"]');
 
-  const offsetFromCentre = row => {
+  const stops = () => phone.matches ? rows : pages;
+  const offsetTo = row => {
     const card = row.getBoundingClientRect();
     const viewport = scroller.getBoundingClientRect();
-    return (card.left + card.right - viewport.left - viewport.right) / 2;
+    return phone.matches ? (card.left + card.right - viewport.left - viewport.right) / 2 : card.left - viewport.left;
   };
-  const currentCard = () => rows.reduce((nearest, row, index) =>
-    Math.abs(offsetFromCentre(row)) < Math.abs(offsetFromCentre(rows[nearest])) ? index : nearest, 0);
-  const updateDots = () => {
-    if (!phone.matches) return;
-    const index = currentCard();
-    indicators.forEach((dot, at) => dot.classList.toggle('is-current', at === index));
+  const currentStop = () => {
+    const items = stops();
+    return items.reduce((nearest, item, index) =>
+      Math.abs(offsetTo(item)) < Math.abs(offsetTo(items[nearest])) ? index : nearest, 0);
+  };
+  const goTo = index => {
+    const items = stops();
+    const at = Math.max(0, Math.min(items.length - 1, index));
+    scroller.scrollTo({ left: scroller.scrollLeft + offsetTo(items[at]), behavior: 'instant' });
+  };
+  const updateCarousel = () => {
+    const index = currentStop();
+    if (phone.matches) {
+      indicators.forEach((dot, at) => dot.classList.toggle('is-current', at === index));
+      return;
+    }
+    const status = `${index + 1} of ${pages.length}`;
+    if (pageStatus.textContent !== status) pageStatus.textContent = status;
+    previousPage.setAttribute('aria-disabled', index === 0);
+    nextPage.setAttribute('aria-disabled', index === pages.length - 1);
   };
   const syncCarousel = () => {
-    if (phone.matches) {
-      scroller.tabIndex = 0;
-      scroller.setAttribute('role', 'region');
-      scroller.setAttribute('aria-label', 'Recognition, swipe or scroll horizontally');
-    } else {
-      scroller.removeAttribute('tabindex');
-      scroller.removeAttribute('role');
-      scroller.removeAttribute('aria-label');
-    }
-    updateDots();
+    pagination.hidden = phone.matches || pages.length < 2;
+    updateCarousel();
   };
-  scroller.addEventListener('scroll', updateDots, { passive: true });
+  scroller.addEventListener('scroll', updateCarousel, { passive: true });
   scroller.addEventListener('keydown', event => {
-    if (event.target !== scroller || !phone.matches) return;
-    const index = currentCard();
-    const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: rows.length - 1 };
+    if (event.target !== scroller) return;
+    const index = currentStop();
+    const targets = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: stops().length - 1 };
     if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
-    const at = Math.max(0, Math.min(rows.length - 1, targets[event.key]));
-    scroller.scrollBy({ left: offsetFromCentre(rows[at]), behavior: 'instant' });
+    goTo(targets[event.key]);
   });
+  previousPage.addEventListener('click', () => goTo(currentStop() - 1));
+  nextPage.addEventListener('click', () => goTo(currentStop() + 1));
   phone.addEventListener('change', syncCarousel);
   syncCarousel();
 
@@ -110,7 +124,7 @@
   function renderCitation(row, textOnly) {
     title.textContent = row.querySelector('h3').textContent;
     issuer.textContent = row.querySelector('.hm-recognition-issuer').textContent;
-    description.textContent = row.dataset.fullText || row.querySelector('.hm-recognition-summary').textContent;
+    description.textContent = (row.querySelector('.hm-recognition-citation') || row.querySelector('.hm-recognition-summary')).textContent;
     dialog.classList.toggle('is-citation', textOnly);
   }
 

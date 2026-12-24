@@ -65,7 +65,7 @@ In the order a visitor sees it.
 
 **Keynote card links:** search for `youtu.be/COU5Mw4KwME` (YouTube) and `lnkd.in/p/gJVEFADy` (LinkedIn post). The thumbnail is `assets/img/keynote-transforming-risk-trusted-data.jpg`.
 
-**Recognition:** Add an `<li>` to `#recognition` in reverse date order. Use a machine-readable `<time datetime="...">`, a title, issuer, and a summary of up to 25 words. Put the longer, public citation in `data-full-text` on the `<li>`. Place the lazy-loaded 320 × 260 JPEG thumbnail and the full-size WebP in `assets/img/recognition/`, and point both certificate links to the WebP. Use the document placeholder and **Read citation** action when there is no scan; those entries are not part of the image viewer.
+**Recognition:** Add an `<li>` to `#recognition` in reverse date order. Use a machine-readable `<time datetime="...">`, a title, issuer, and a phone summary of up to 25 words. Put the longer, public citation in `hm-recognition-citation`; the desktop row and certificate viewer use that same text. Desktop shows two recognitions per carousel page. Place the lazy-loaded 320 × 260 JPEG thumbnail and the full-size WebP in `assets/img/recognition/`, and point both certificate links to the WebP. Use the document placeholder and **Read citation** action when there is no scan; those entries are not part of the image viewer.
 
 ---
 
