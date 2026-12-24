@@ -76,7 +76,8 @@
 .hm-card .blog-read-more { margin-top:auto; padding-top:6px; }
 .hm-more { display:inline-block; margin-top:22px; font-weight:700; font-size:14px; }
 .hm-home .hm-more, .hm-home .hm-card h3 a, .hm-home .blog-read-more,
-.article-page .article-header .blog-eyebrow, .article-page .article-content a { color:#735000; }
+.article-page .blog-eyebrow, .article-page .article-meta-line a,
+.article-page .article-content a { color:#735000; }
 
 /* Areas of interest */
 .hm-topics { list-style:none; margin:0; padding:0; display:grid; gap:14px; height:100%; grid-auto-rows:1fr; }
